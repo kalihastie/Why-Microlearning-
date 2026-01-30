@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microlearning for Leaders: Learn in the Moment</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.09);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --muted2: rgba(255,255,255,0.55);
+      --line: rgba(255,255,255,0.16);
+      --ok: #25d366;
+      --warn: #ffb020;
+      --bad: #ff5a6a;
+      --focus: rgba(66,153,225,0.55);
+      --shadow: 0 18px 45px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --radius2: 12px;
+      --max: 920px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 700px at 15% 10%, rgba(88,101,242,0.25), transparent 60%),
+        radial-gradient(900px 700px at 85% 15%, rgba(37,211,102,0.18), transparent 60%),
+        radial-gradient(900px 700px at 60% 95%, rgba(255,176,32,0.16), transparent 60%),
+        linear-gradient(180deg, #070b17, var(--bg));
+      min-height: 100vh;
+      padding: 24px 14px 42px;
+    }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; }
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .titleblock h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: -0.02em;
+    }
+    .titleblock p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: 14px;
+    }
+    .pillrow {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+      user-select: none;
+    }
+
+    .bar {
+      margin: 16px 0 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(88,101,242,0.9), rgba(37,211,102,0.8));
+      transition: width 420ms ease;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 10px 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .note {
+      border-left: 4px solid rgba(88,101,242,0.75);
+      background: rgba(88,101,242,0.12);
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: rgba(255,255,255,0.85);
+      margin: 12px 0 2px;
+      font-size: 13px;
+    }
+    .rule {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.86);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .rule b { color: rgba(255,255,255,0.95); }
+
+    .qblock {
+      margin-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding-top: 12px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    label.opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 12px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+    label.opt:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.24); }
+    label.opt input { margin-top: 3px; }
+    label.opt .txt {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .small { color: var(--muted2); font-size: 12px; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .btnrow {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.92);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+      font-size: 13px;
+    }
+    button:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.28); }
+    button:active { transform: translateY(0px); }
+    button.primary {
+      border-color: rgba(37,211,102,0.35);
+      background: rgba(37,211,102,0.15);
+    }
+    button.danger {
+      border-color: rgba(255,90,106,0.35);
+      background: rgba(255,90,106,0.14);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.22);
+      color: rgba(255,255,255,0.92);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea:focus, input[type="text"]:focus {
+      box-shadow: 0 0 0 4px var(--focus);
+      border-color: rgba(255,255,255,0.28);
+    }
+    textarea { min-height: 86px; resize: vertical; }
+
+    .status {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .dot.ok { background: rgba(37,211,102,0.9); border-color: rgba(37,211,102,0.4); }
+    .dot.warn { background: rgba(255,176,32,0.95); border-color: rgba(255,176,32,0.4); }
+    .dot.bad { background: rgba(255,90,106,0.95); border-color: rgba(255,90,106,0.4); }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .stepchip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 12px;
+      user-select: none;
+    }
+    .stepchip.active {
+      color: rgba(255,255,255,0.92);
+      border-color: rgba(88,101,242,0.42);
+      background: rgba(88,101,242,0.16);
+    }
+    .stepchip.done {
+      border-color: rgba(37,211,102,0.40);
+      background: rgba(37,211,102,0.14);
+      color: rgba(255,255,255,0.90);
+    }
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .kbd { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.20); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="titleblock">
+        <h1>Microlearning for Leaders: Learn in the Moment</h1>
+        <p>Self-paced, interactive microlearning (5–7 minutes). Your progress saves automatically in this browser.</p>
+      </div>
+      <div class="pillrow">
+        <div class="pill">Audience: Leaders</div>
+        <div class="pill">Time: ~6 min</div>
+        <div class="pill">Format: Active</div>
+      </div>
+    </header>
+
+    <div class="bar" aria-label="Progress">
+      <div id="progressFill"></div>
+    </div>
+
+    <div class="steps" id="stepChips" aria-label="Steps"></div>
+
+    <div class="grid">
+
+      <!-- STEP 1 -->
+      <section class="card" data-step="1">
+        <h2>Step 1 — Start with action</h2>
+        <p><b>Choose one</b>. This unlocks the next step.</p>
+
+        <div class="qblock" role="group" aria-label="Poll">
+          <p class="small"><b>Why does most leadership training fail for you?</b></p>
+          <div class="options">
+            <label class="opt">
+              <input type="radio" name="poll_fail" value="No time" />
+              <div class="txt">
+                <div><b>No time</b></div>
+                <div class="small">It doesn’t fit the reality of leadership calendars.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="poll_fail" value="Too generic" />
+              <div class="txt">
+                <div><b>Too generic</b></div>
+                <div class="small">Not specific to my situation or role.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="poll_fail" value="Hard to apply" />
+              <div class="txt">
+                <div><b>Hard to apply</b></div>
+                <div class="small">Doesn’t translate into action in the moment.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="poll_fail" value="I forget it" />
+              <div class="txt">
+                <div><b>I forget it quickly</b></div>
+                <div class="small">Too much content at once; not reinforced.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="status" id="status1">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Pick one option to continue.</span>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="next1" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="card hidden" data-step="2">
+        <h2>Step 2 — Microlearning in one minute</h2>
+        <p>
+          <b>Microlearning</b> is learning designed for <b>one moment</b>, <b>one decision</b>, <b>one behavior</b> —
+          delivered in <b>under five minutes</b>.
+        </p>
+        <div class="note">
+          Not courses. Not content libraries. Just what you need — when you need it.
+        </div>
+        <div class="rule">Rule: <b>If it doesn’t fit in 5 minutes, it’s not microlearning.</b></div>
+
+        <div class="qblock">
+          <p class="small"><b>Quick check:</b> In one sentence, what makes microlearning different?</p>
+          <textarea id="diffText" placeholder="Type your answer (e.g., It targets one real leadership moment and is immediately usable)."></textarea>
+        </div>
+
+        <div class="row">
+          <div class="status" id="status2">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Type a sentence (at least 10 characters) to continue.</span>
+          </div>
+          <div class="btnrow">
+            <button id="back2">← Back</button>
+            <button class="primary" id="next2" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="card hidden" data-step="3">
+        <h2>Step 3 — Make it real</h2>
+        <p>Pick a leadership moment you face regularly. Keep it concrete.</p>
+
+        <div class="qblock">
+          <p class="small"><b>Choose one (or write your own):</b></p>
+          <div class="options" style="grid-template-columns: 1fr;">
+
+            <label class="opt">
+              <input type="radio" name="moment_pick" value="Giving feedback" />
+              <div class="txt">
+                <div><b>Giving feedback</b></div>
+                <div class="small">Corrective, coaching, or recognition.</div>
+              </div>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="moment_pick" value="Decision under pressure" />
+              <div class="txt">
+                <div><b>Decision under pressure</b></div>
+                <div class="small">Ambiguous data, limited time, high stakes.</div>
+              </div>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="moment_pick" value="Handling conflict" />
+              <div class="txt">
+                <div><b>Handling conflict</b></div>
+                <div class="small">Tension, disagreement, misalignment.</div>
+              </div>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="moment_pick" value="Prioritizing work" />
+              <div class="txt">
+                <div><b>Prioritizing work</b></div>
+                <div class="small">Too many requests, not enough capacity.</div>
+              </div>
+            </label>
+
+          </div>
+
+          <p class="small" style="margin-top:12px;"><b>Or write your own moment:</b></p>
+          <input type="text" id="momentCustom" placeholder="e.g., 1:1 with a struggling direct report" />
+        </div>
+
+        <div class="row">
+          <div class="status" id="status3">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Select an option or type your own moment.</span>
+          </div>
+          <div class="btnrow">
+            <button id="back3">← Back</button>
+            <button class="primary" id="next3" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="card hidden" data-step="4">
+        <h2>Step 4 — Build your microlearning (2 minutes)</h2>
+        <p>Now design the microlearning you’d actually use. Keep it tight.</p>
+
+        <div class="qblock">
+          <p class="small"><b>1) The Moment</b> — When does this happen?</p>
+          <input type="text" id="buildMoment" placeholder='e.g., "5 minutes before a tough conversation"' />
+
+          <p class="small" style="margin-top:12px;"><b>2) The Need</b> — What ONE thing do you need help doing better?</p>
+          <input type="text" id="buildNeed" placeholder='e.g., "Stay calm and be clear"' />
+
+          <p class="small" style="margin-top:12px;"><b>3) The Format</b> — What would help most in 5 minutes?</p>
+          <div class="options" style="grid-template-columns: 1fr 1fr;">
+            <label class="opt">
+              <input type="radio" name="format_pick" value="Checklist" />
+              <div class="txt">
+                <div><b>Checklist</b></div>
+                <div class="small">Steps you can follow fast.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="format_pick" value="Short video" />
+              <div class="txt">
+                <div><b>Short video</b></div>
+                <div class="small">A quick demo or model.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="format_pick" value="Scenario" />
+              <div class="txt">
+                <div><b>Scenario</b></div>
+                <div class="small">Choose-your-path practice.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="format_pick" value="3 key questions" />
+              <div class="txt">
+                <div><b>3 key questions</b></div>
+                <div class="small">Prompts to think clearly.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="status" id="status4">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Complete all three fields to continue.</span>
+          </div>
+          <div class="btnrow">
+            <button id="back4">← Back</button>
+            <button class="primary" id="next4" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="card hidden" data-step="5">
+        <h2>Step 5 — Reality check</h2>
+        <p>Be honest. If the answer is “no,” make it smaller or more specific.</p>
+
+        <div class="qblock">
+          <p class="small"><b>Would you actually use what you just designed this week?</b></p>
+          <div class="options">
+            <label class="opt">
+              <input type="radio" name="use_check" value="Yes" />
+              <div class="txt">
+                <div><b>Yes</b></div>
+                <div class="small">It’s specific and usable in a real moment.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="use_check" value="No" />
+              <div class="txt">
+                <div><b>No</b></div>
+                <div class="small">It’s too vague/long. I need to simplify.</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="simplifyBox" class="hidden" style="margin-top:12px;">
+            <p class="small"><b>Make it smaller:</b> What would you remove or sharpen?</p>
+            <textarea id="simplifyText" placeholder="e.g., Narrow to one sentence + 3 bullet steps; remove background theory."></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="status" id="status5">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Select Yes or No to continue.</span>
+          </div>
+          <div class="btnrow">
+            <button id="back5">← Back</button>
+            <button class="primary" id="next5" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6 -->
+      <section class="card hidden" data-step="6">
+        <h2>Step 6 — Commit to action</h2>
+        <p>Choose one commitment. You can export your plan at the end.</p>
+
+        <div class="qblock">
+          <p class="small"><b>This week, I will:</b></p>
+          <div class="options">
+            <label class="opt">
+              <input type="radio" name="commit_pick" value="Replace a long explanation with a 5-minute learning moment" />
+              <div class="txt">
+                <div><b>Replace a long explanation</b></div>
+                <div class="small">Turn it into a 5-minute learning moment.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="commit_pick" value="Ask for learning in the moment instead of later" />
+              <div class="txt">
+                <div><b>Ask for learning in the moment</b></div>
+                <div class="small">When something happens, learn right then.</div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="commit_pick" value="Create one microlearning for my team" />
+              <div class="txt">
+                <div><b>Create one microlearning for my team</b></div>
+                <div class="small">One moment, one behavior, under 5 minutes.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="status" id="status6">
+            <span class="dot warn" aria-hidden="true"></span>
+            <span>Select a commitment to finish.</span>
+          </div>
+          <div class="btnrow">
+            <button id="back6">← Back</button>
+            <button class="primary" id="finish" disabled>Finish ✓</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="card hidden" data-step="7">
+        <h2>Done — Your Microlearning Plan</h2>
+        <p><b>Key takeaway:</b> Microlearning isn’t smaller learning. It’s learning that shows up when leadership matters.</p>
+
+        <div class="qblock" id="summaryBox"></div>
+
+        <div class="row">
+          <div class="status" id="status7">
+            <span class="dot ok" aria-hidden="true"></span>
+            <span>Saved locally. You can export below.</span>
+          </div>
+          <div class="btnrow">
+            <button id="exportJson">Export JSON</button>
+            <button id="exportText">Export Text</button>
+            <button class="danger" id="resetAll">Reset</button>
+          </div>
+        </div>
+
+        <footer>
+          Tip: To post this, upload this single HTML file to your website/LMS as a web resource.
+          Learner inputs are saved in their browser via <span class="kbd">localStorage</span>.
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // ===== Simple self-contained interactive microlearning =====
+    const STORAGE_KEY = "microlearning_leaders_v1";
+
+    const state = {
+      step: 1,
+      pollFail: "",
+      diffText: "",
+      momentPick: "",
+      momentCustom: "",
+      buildMoment: "",
+      buildNeed: "",
+      formatPick: "",
+      useCheck: "",
+      simplifyText: "",
+      commitPick: "",
+      completed: {}
+    };
+
+    const stepsTotal = 7; // includes summary
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.assign(state, saved);
+      } catch (e) { /* ignore */ }
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function setStep(n) {
+      state.step = n;
+      save();
+      render();
+      // scroll to top of current card
+      const card = document.querySelector(`section.card[data-step="${n}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function markDone(stepNum, done=true) {
+      state.completed[stepNum] = done;
+      save();
+    }
+
+    function progressPercent() {
+      // Completed steps 1-6 count toward progress; step 7 is summary.
+      const doneCount = [1,2,3,4,5,6].filter(s => state.completed[s]).length;
+      return Math.round((doneCount / 6) * 100);
+    }
+
+    function renderChips() {
+      const holder = $("#stepChips");
+      holder.innerHTML = "";
+      const labels = [
+        "1 Action", "2 Definition", "3 Moment", "4 Build", "5 Check", "6 Commit", "Summary"
+      ];
+      for (let i=1; i<=stepsTotal; i++) {
+        const chip = document.createElement("div");
+        chip.className = "stepchip";
+        chip.textContent = labels[i-1] || `Step ${i}`;
+        if (i === state.step) chip.classList.add("active");
+        if (state.completed[i] && i !== 7) chip.classList.add("done");
+        // clickable only to already reached steps (or current)
+        const maxReach = Math.max(1, ...Object.keys(state.completed).map(Number), state.step);
+        const reachable = i <= maxReach || i === state.step;
+        if (reachable) {
+          chip.style.cursor = "pointer";
+          chip.addEventListener("click", () => setStep(i));
+        } else {
+          chip.style.opacity = "0.6";
+        }
+        holder.appendChild(chip);
+      }
+    }
+
+    function showOnlyCurrentCard() {
+      $$("section.card").forEach(card => {
+        const step = Number(card.getAttribute("data-step"));
+        card.classList.toggle("hidden", step !== state.step);
+      });
+    }
+
+    function setStatus(step, kind, text) {
+      const el = $(`#status${step}`);
+      if (!el) return;
+      const dot = el.querySelector(".dot");
+      dot.classList.remove("ok", "warn", "bad");
+      dot.classList.add(kind);
+      el.querySelector("span:last-child").textContent = text;
+    }
+
+    function syncInputsFromState() {
+      // Step1 radios
+      $$('input[name="poll_fail"]').forEach(r => r.checked = (r.value === state.pollFail));
+
+      // Step2 textarea
+      $("#diffText").value = state.diffText || "";
+
+      // Step3
+      $$('input[name="moment_pick"]').forEach(r => r.checked = (r.value === state.momentPick));
+      $("#momentCustom").value = state.momentCustom || "";
+
+      // Step4 fields
+      $("#buildMoment").value = state.buildMoment || "";
+      $("#buildNeed").value = state.buildNeed || "";
+      $$('input[name="format_pick"]').forEach(r => r.checked = (r.value === state.formatPick));
+
+      // Step5
+      $$('input[name="use_check"]').forEach(r => r.checked = (r.value === state.useCheck));
+      $("#simplifyText").value = state.simplifyText || "";
+      $("#simplifyBox").classList.toggle("hidden", state.useCheck !== "No");
+
+      // Step6
+      $$('input[name="commit_pick"]').forEach(r => r.checked = (r.value === state.commitPick));
+    }
+
+    function validateStep1() {
+      const ok = !!state.pollFail;
+      $("#next1").disabled = !ok;
+      if (ok) {
+        setStatus(1, "ok", "Captured. Continue when ready.");
+        markDone(1, true);
+      } else {
+        setStatus(1, "warn", "Pick one option to continue.");
+        markDone(1, false);
+      }
+      return ok;
+    }
+
+    function validateStep2() {
+      const ok = (state.diffText || "").trim().length >= 10;
+      $("#next2").disabled = !ok;
+      if (ok) {
+        setStatus(2, "ok", "Nice. Keep it focused and usable.");
+        markDone(2, true);
+      } else {
+        setStatus(2, "warn", "Type a sentence (at least 10 characters) to continue.");
+        markDone(2, false);
+      }
+      return ok;
+    }
+
+    function effectiveMoment() {
+      const custom = (state.momentCustom || "").trim();
+      return custom.length ? custom : (state.momentPick || "");
+    }
+
+    function validateStep3() {
+      const ok = !!effectiveMoment();
+      $("#next3").disabled = !ok;
+      if (ok) {
+        setStatus(3, "ok", "Great. Specific moments drive microlearning.");
+        markDone(3, true);
+      } else {
+        setStatus(3, "warn", "Select an option or type your own moment.");
+        markDone(3, false);
+      }
+      return ok;
+    }
+
+    function validateStep4() {
+      const ok = (state.buildMoment || "").trim().length >= 5 &&
+                 (state.buildNeed || "").trim().length >= 5 &&
+                 !!state.formatPick;
+      $("#next4").disabled = !ok;
+      if (ok) {
+        setStatus(4, "ok", "Built. This is what leaders actually use.");
+        markDone(4, true);
+      } else {
+        setStatus(4, "warn", "Complete all three fields to continue.");
+        markDone(4, false);
+      }
+      return ok;
+    }
+
+    function validateStep5() {
+      const ok = !!state.useCheck && (state.useCheck !== "No" || (state.simplifyText || "").trim().length >= 5);
+      $("#next5").disabled = !ok;
+      if (state.useCheck === "No" && (state.simplifyText || "").trim().length < 5) {
+        setStatus(5, "warn", "If No, add a short simplification (5+ chars) to continue.");
+        markDone(5, false);
+        return false;
+      }
+      if (ok) {
+        setStatus(5, "ok", "Good. Reality-checking keeps microlearning usable.");
+        markDone(5, true);
+      } else {
+        setStatus(5, "warn", "Select Yes or No to continue.");
+        markDone(5, false);
+      }
+      return ok;
+    }
+
+    function validateStep6() {
+      const ok = !!state.commitPick;
+      $("#finish").disabled = !ok;
+      if (ok) {
+        setStatus(6, "ok", "Locked. Small commitments beat big intentions.");
+        markDone(6, true);
+      } else {
+        setStatus(6, "warn", "Select a commitment to finish.");
+        markDone(6, false);
+      }
+      return ok;
+    }
+
+    function renderSummary() {
+      const box = $("#summaryBox");
+      if (!box) return;
+
+      const summary = {
+        "Training challenge (Step 1)": state.pollFail || "(not set)",
+        "Microlearning difference (Step 2)": state.diffText || "(not set)",
+        "Leadership moment (Step 3)": effectiveMoment() || "(not set)",
+        "Design — moment": state.buildMoment || "(not set)",
+        "Design — one need": state.buildNeed || "(not set)",
+        "Design — format": state.formatPick || "(not set)",
+        "Would you use it?": state.useCheck || "(not set)",
+        ...(state.useCheck === "No" ? {"How to simplify": state.simplifyText || "(not set)"} : {}),
+        "Commitment": state.commitPick || "(not set)"
+      };
+
+      const lines = Object.entries(summary).map(([k,v]) => {
+        return `<div style="padding:10px 0;border-top:1px solid rgba(255,255,255,0.10);">
+          <div style="color:rgba(255,255,255,0.92);font-size:13px;"><b>${escapeHtml(k)}</b></div>
+          <div style="color:rgba(255,255,255,0.72);font-size:13px;line-height:1.45;margin-top:4px;">${escapeHtml(String(v))}</div>
+        </div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="note" style="border-left-color: rgba(37,211,102,0.75); background: rgba(37,211,102,0.12);">
+          You’ve created a microlearning design that can be turned into a 3–5 minute asset (checklist, scenario, or questions).
+        </div>
+        ${lines}
+      `;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[c]));
+    }
+
+    function renderProgress() {
+      const pct = progressPercent();
+      $("#progressFill").style.width = pct + "%";
+    }
+
+    function render() {
+      renderChips();
+      showOnlyCurrentCard();
+      syncInputsFromState();
+      renderProgress();
+
+      // Validate current step to set buttons/status appropriately
+      if (state.step === 1) validateStep1();
+      if (state.step === 2) validateStep2();
+      if (state.step === 3) validateStep3();
+      if (state.step === 4) validateStep4();
+      if (state.step === 5) validateStep5();
+      if (state.step === 6) validateStep6();
+      if (state.step === 7) renderSummary();
+    }
+
+    // ===== Event wiring =====
+    function wire() {
+      // Step 1
+      $$('input[name="poll_fail"]').forEach(r => {
+        r.addEventListener("change", () => {
+          state.pollFail = r.value;
+          save();
+          validateStep1();
+          renderProgress();
+        });
+      });
+      $("#next1").addEventListener("click", () => setStep(2));
+
+      // Step 2
+      $("#diffText").addEventListener("input", (e) => {
+        state.diffText = e.target.value;
+        save();
+        validateStep2();
+        renderProgress();
+      });
+      $("#back2").addEventListener("click", () => setStep(1));
+      $("#next2").addEventListener("click", () => setStep(3));
+
+      // Step 3
+      $$('input[name="moment_pick"]').forEach(r => {
+        r.addEventListener("change", () => {
+          state.momentPick = r.value;
+          // If they pick a preset, keep custom but still allow; validation uses custom first.
+          save();
+          validateStep3();
+          renderProgress();
+        });
+      });
+      $("#momentCustom").addEventListener("input", (e) => {
+        state.momentCustom = e.target.value;
+        save();
+        validateStep3();
+        renderProgress();
+      });
+      $("#back3").addEventListener("click", () => setStep(2));
+      $("#next3").addEventListener("click", () => {
+        // Pre-fill build moment with their chosen moment to reduce friction
+        if (!state.buildMoment && effectiveMoment()) {
+          state.buildMoment = `In the moment of: ${effectiveMoment()}`;
+        }
+        save();
+        setStep(4);
+      });
+
+      // Step 4
+      $("#buildMoment").addEventListener("input", (e) => {
+        state.buildMoment = e.target.value;
+        save();
+        validateStep4();
+        renderProgress();
+      });
+      $("#buildNeed").addEventListener("input", (e) => {
+        state.buildNeed = e.target.value;
+        save();
+        validateStep4();
+        renderProgress();
+      });
+      $$('input[name="format_pick"]').forEach(r => {
+        r.addEventListener("change", () => {
+          state.formatPick = r.value;
+          save();
+          validateStep4();
+          renderProgress();
+        });
+      });
+      $("#back4").addEventListener("click", () => setStep(3));
+      $("#next4").addEventListener("click", () => setStep(5));
+
+      // Step 5
+      $$('input[name="use_check"]').forEach(r => {
+        r.addEventListener("change", () => {
+          state.useCheck = r.value;
+          $("#simplifyBox").classList.toggle("hidden", state.useCheck !== "No");
+          save();
+          validateStep5();
+          renderProgress();
+        });
+      });
+      $("#simplifyText").addEventListener("input", (e) => {
+        state.simplifyText = e.target.value;
+        save();
+        validateStep5();
+        renderProgress();
+      });
+      $("#back5").addEventListener("click", () => setStep(4));
+      $("#next5").addEventListener("click", () => setStep(6));
+
+      // Step 6
+      $$('input[name="commit_pick"]').forEach(r => {
+        r.addEventListener("change", () => {
+          state.commitPick = r.value;
+          save();
+          validateStep6();
+          renderProgress();
+        });
+      });
+      $("#back6").addEventListener("click", () => setStep(5));
+      $("#finish").addEventListener("click", () => {
+        markDone(1,true); markDone(2,true); markDone(3,true);
+        markDone(4,true); markDone(5,true); markDone(6,true);
+        state.step = 7;
+        save();
+        render();
+      });
+
+      // Summary actions
+      $("#exportJson").addEventListener("click", () => {
+        const payload = {
+          pollFail: state.pollFail,
+          diffText: state.diffText,
+          leadershipMoment: effectiveMoment(),
+          design: { moment: state.buildMoment, need: state.buildNeed, format: state.formatPick },
+          useCheck: state.useCheck,
+          simplify: state.useCheck === "No" ? state.simplifyText : "",
+          commitment: state.commitPick,
+          exportedAt: new Date().toISOString()
+        };
+        downloadFile("microlearning-plan.json", JSON.stringify(payload, null, 2), "application/json");
+      });
+
+      $("#exportText").addEventListener("click", () => {
+        const lines = [
+          "Microlearning for Leaders — Plan",
+          "--------------------------------",
+          `Training challenge: ${state.pollFail || ""}`,
+          `Microlearning difference: ${state.diffText || ""}`,
+          `Leadership moment: ${effectiveMoment() || ""}`,
+          "",
+          "Design (3–5 minutes):",
+          `- Moment: ${state.buildMoment || ""}`,
+          `- One need: ${state.buildNeed || ""}`,
+          `- Format: ${state.formatPick || ""}`,
+          "",
+          `Would you use it this week? ${state.useCheck || ""}`,
+          ...(state.useCheck === "No" ? [`How to simplify: ${state.simplifyText || ""}`] : []),
+          "",
+          `Commitment: ${state.commitPick || ""}`
+        ].join("\n");
+        downloadFile("microlearning-plan.txt", lines, "text/plain");
+      });
+
+      $("#resetAll").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      // Keyboard nav (optional): Alt+→ / Alt+←
+      document.addEventListener("keydown", (e) => {
+        if (!e.altKey) return;
+        if (e.key === "ArrowRight") {
+          if (state.step === 1 && validateStep1()) setStep(2);
+          else if (state.step === 2 && validateStep2()) setStep(3);
+          else if (state.step === 3 && validateStep3()) setStep(4);
+          else if (state.step === 4 && validateStep4()) setStep(5);
+          else if (state.step === 5 && validateStep5()) setStep(6);
+          else if (state.step === 6 && validateStep6()) $("#finish").click();
+        }
+        if (e.key === "ArrowLeft") {
+          if (state.step > 1) setStep(state.step - 1);
+        }
+      });
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize
+    load();
+    document.addEventListener("DOMContentLoaded", () => {
+      wire();
+      render();
+    });
+  </script>
+</body>
+</html>
